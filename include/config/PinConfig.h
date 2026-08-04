@@ -1,0 +1,12 @@
+#define HUMAN_PIN 14
+#define LED_PIN 5
+#define BUTTON_PIN 26
+#define DHT11_PIN 25
+#define RAINDROP_PIN 33
+#define BRIGHTNESS_PIN 32
+#define LASER_PIN 23
+#define WINDOW_SERVO_PIN 17
+#define DOOR_SERVO_PIN 18
+#define VOICE_TX_PIN 13
+#define VOICE_RX_PIN 27
+#define WS2812_PIN 16
