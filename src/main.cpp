@@ -50,9 +50,26 @@ void loop()
     );
 
 
-    Serial.println(
-        status.wifiConnected
-    );
+    Serial.println();
+
+Serial.println("===== Network Status =====");
+
+Serial.print("Connected : ");
+Serial.println(status.wifiConnected);
+
+Serial.print("SSID      : ");
+Serial.println(status.ssid);
+
+Serial.print("IP        : ");
+Serial.println(status.ip);
+
+Serial.print("RSSI      : ");
+Serial.println(status.rssi);
+
+Serial.print("Reconnect : ");
+Serial.println(status.reconnectCount);
+
+Serial.println("==========================");
 
 
 }
