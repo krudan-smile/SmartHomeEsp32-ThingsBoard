@@ -25,9 +25,9 @@ namespace ThingsBoardConfig
     // MQTT Server
     //==========================================================================
 
-    constexpr char SERVER[] = "192.168.1.175";
+    // // constexpr char SERVER[] = "192.168.1.175";
 
-    constexpr uint16_t PORT = 1883;
+    // constexpr uint16_t PORT = 1883;
 
     constexpr bool USE_TLS = false;
 
@@ -35,8 +35,8 @@ namespace ThingsBoardConfig
     // Device Access Token
     //==========================================================================
 
-    constexpr char ACCESS_TOKEN[] =
-        "erka57K4CJX1PpxCZEHN";
+    // constexpr char ACCESS_TOKEN[] =
+    //     "xiL9Llur4oYjT7c0J5fX";
 
     //==========================================================================
     // MQTT Topics (ThingsBoard Standard)

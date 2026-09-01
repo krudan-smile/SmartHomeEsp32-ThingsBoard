@@ -7,69 +7,83 @@
  * ============================================================================
  * SmartHomeESP32
  * MQTT Configuration
- * Version : 1.0.0
+ * ============================================================================
+ *
+ * MQTT Broker:
+ * ThingsBoard CE on Raspberry Pi 5
+ *
+ * Protocol:
+ * MQTT TCP
+ *
+ * Port:
+ * 1883
+ *
+ * Authentication:
+ * ThingsBoard Device Access Token
+ *
  * ============================================================================
  */
 
 namespace MQTTConfig
 {
-    //==========================================================================
-    // Client
-    //==========================================================================
 
-    constexpr char CLIENT_ID_PREFIX[] = "SmartHomeESP32-";
+//=============================================================================
+// MQTT Broker
+//=============================================================================
 
-    constexpr bool CLEAN_SESSION = true;
+constexpr char SERVER[] =
+    "192.168.1.175";
 
-    constexpr uint16_t KEEP_ALIVE_SEC = 60;
 
-    constexpr uint16_t SOCKET_TIMEOUT_SEC = 15;
+constexpr uint16_t PORT =
+    1883;
 
-    //==========================================================================
-    // Buffer
-    //==========================================================================
 
-    constexpr size_t MQTT_BUFFER_SIZE = 1024;
+//=============================================================================
+// ThingsBoard Device Token
+//=============================================================================
 
-    constexpr size_t MQTT_MAX_PACKET_SIZE = 1024;
+constexpr char TOKEN[] =
+    "xiL9Llur4oYjT7c0J5fX";
 
-    //==========================================================================
-    // Reconnect
-    //==========================================================================
 
-    constexpr bool AUTO_RECONNECT = true;
+//=============================================================================
+// MQTT Connection
+//=============================================================================
 
-    constexpr uint8_t MAX_RECONNECT_RETRY = 255;
+constexpr uint16_t KEEP_ALIVE =
+    60;
 
-    constexpr uint32_t RECONNECT_INTERVAL_MS = 5000;
 
-    //==========================================================================
-    // Publish
-    //==========================================================================
+// Reconnect interval
+constexpr uint32_t RECONNECT_INTERVAL_MS =   5000;
 
-    constexpr bool RETAIN = false;
+//=============================================================================
+// Device Status
+//=============================================================================
 
-    constexpr uint8_t QOS = 0;
+constexpr char STATUS_TOPIC[] =
+    "v1/devices/me/telemetry";
 
-    //==========================================================================
-    // Telemetry
-    //==========================================================================
+constexpr char ONLINE_PAYLOAD[] =
+    "{\"device_status\":\"online\"}";
 
-    constexpr uint32_t TELEMETRY_INTERVAL_MS = 5000;
+constexpr char OFFLINE_PAYLOAD[] =
+    "{\"device_status\":\"offline\"}";
+//=============================================================================
+// MQTT Buffer
+//=============================================================================
 
-    constexpr uint32_t HEALTH_INTERVAL_MS = 30000;
+constexpr uint16_t BUFFER_SIZE =   1024;
 
-    constexpr uint32_t ATTRIBUTE_INTERVAL_MS = 60000;
 
-    //==========================================================================
-    // Debug
-    //==========================================================================
+//=============================================================================
+// Client Identification
+//=============================================================================
 
-    constexpr bool ENABLE_LOG = true;
+constexpr char CLIENT_PREFIX[] =
+    "SmartHomeESP32";
 
-    constexpr bool PRINT_PAYLOAD = false;
-
-    constexpr bool PRINT_TOPIC = true;
 
 }
 

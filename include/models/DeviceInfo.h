@@ -1,65 +1,57 @@
 #ifndef DEVICE_INFO_H
 #define DEVICE_INFO_H
 
+
 #include <Arduino.h>
 
-/**
- * ============================================================================
- * SmartHomeESP32
- * Device Information Model
- * ============================================================================
- */
 
 namespace Models
 {
 
+
 struct DeviceInfo
 {
-    //==========================================================================
-    // Network
-    //==========================================================================
 
-    char hostname[32] = {0};
-    char macAddress[18] = {0};
-    char ipAddress[16] = {0};
+    const char* deviceId;
+    const char* deviceName;
+    const char* hardware;
+    const char* firmwareVersion;
+    const char* projectCode;
 
-    //==========================================================================
-    // Hardware
-    //==========================================================================
 
-    uint32_t chipId = 0;
-
-    uint32_t cpuFrequencyMHz = 0;
-
-    uint32_t flashSize = 0;
-
-    uint32_t sketchSize = 0;
-
-    uint32_t freeSketchSpace = 0;
-
-    uint32_t freeHeap = 0;
-
-    //==========================================================================
-    // Runtime
-    //==========================================================================
-
-    uint32_t uptimeSeconds = 0;
-
-    //==========================================================================
-    // Utility
-    //==========================================================================
-
-    void clear()
+    DeviceInfo()
+        :
+        deviceId(""),
+        deviceName(""),
+        hardware(""),
+        firmwareVersion(""),
+        projectCode("")
     {
-        memset(this, 0, sizeof(DeviceInfo));
     }
 
-    bool isValid() const
+
+
+    DeviceInfo(
+        const char* id,
+        const char* name,
+        const char* hw,
+        const char* fw,
+        const char* project
+    )
+        :
+        deviceId(id),
+        deviceName(name),
+        hardware(hw),
+        firmwareVersion(fw),
+        projectCode(project)
     {
-        return hostname[0] != '\0';
     }
+
+
 };
 
-} // namespace Models
 
-#endif // DEVICE_INFO_H
+}
+
+
+#endif

@@ -2,62 +2,23 @@
 #define TELEMETRY_PAYLOAD_H
 
 #include <Arduino.h>
-
-#include "SensorData.h"
-#include "DeviceState.h"
-#include "NetworkStatus.h"
-#include "SystemHealth.h"
-
-/**
- * ============================================================================
- * SmartHomeESP32
- * Telemetry Payload Model
- * ============================================================================
- */
+#include "models/DeviceInfo.h"
+#include "models/NetworkStatus.h"
+#include "models/SystemHealth.h"
+#include "models/SensorData.h"
+#include "models/ActuatorState.h"
 
 namespace Models
 {
-
 struct TelemetryPayload
 {
-    //==========================================================================
-    // Device Data
-    //==========================================================================
-
-    SensorData sensor;
-
-    DeviceState device;
-
+    DeviceInfo device;
+    SensorData sensors;
     NetworkStatus network;
-
     SystemHealth health;
-
-    //==========================================================================
-    // Telemetry Timestamp (Unix Time)
-    //==========================================================================
-
-    uint32_t timestamp = 0;
-
-    //==========================================================================
-    // Utility
-    //==========================================================================
-
-    void clear()
-    {
-        sensor.clear();
-        device.clear();
-        network.clear();
-        health.clear();
-
-        timestamp = 0;
-    }
-
-    bool isValid() const
-    {
-        return sensor.isValid();
-    }
+    unsigned long uptime = 0;
+    ActuatorState actuators;
 };
+}
 
-} // namespace Models
-
-#endif // TELEMETRY_PAYLOAD_H
+#endif

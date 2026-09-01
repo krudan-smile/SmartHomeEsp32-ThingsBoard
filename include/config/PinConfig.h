@@ -1,12 +1,44 @@
-#define HUMAN_PIN 14
-#define LED_PIN 5
-#define BUTTON_PIN 26
-#define DHT11_PIN 25
-#define RAINDROP_PIN 33
-#define BRIGHTNESS_PIN 32
-#define LASER_PIN 23
-#define WINDOW_SERVO_PIN 17
-#define DOOR_SERVO_PIN 18
-#define VOICE_TX_PIN 13
-#define VOICE_RX_PIN 27
-#define WS2812_PIN 16
+#ifndef PIN_CONFIG_H
+#define PIN_CONFIG_H
+
+#include <stdint.h>
+
+
+namespace PinConfig
+{
+
+
+constexpr uint8_t HUMAN_SENSOR = 14;
+
+constexpr uint8_t DHT11 = 25;
+
+constexpr uint8_t RAINDROP = 33;
+
+constexpr uint8_t BRIGHTNESS = 32;
+
+
+constexpr uint8_t LED = 5;
+
+constexpr uint8_t LASER = 23;
+
+
+constexpr uint8_t WINDOW_SERVO = 17;
+
+constexpr uint8_t DOOR_SERVO = 18;
+
+
+constexpr uint8_t VOICE_TX = 13;
+
+constexpr uint8_t VOICE_RX = 27;
+
+
+constexpr uint8_t WS2812 = 16;
+
+
+constexpr uint8_t BUTTON = 26;
+
+
+}
+
+
+#endif

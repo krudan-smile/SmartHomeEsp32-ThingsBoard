@@ -4,98 +4,48 @@
 #include <Arduino.h>
 #include <WiFiClient.h>
 #include <PubSubClient.h>
-
-#include "config/Config.h"
-#include "models/NetworkStatus.h"
+#include "services/CommandRouter.h"
 #include "services/WiFiService.h"
-
-/**
- * ============================================================================
- * SmartHomeESP32
- * MQTT Service
- * ============================================================================
- */
+#include "config/MQTTConfig.h"
 
 class MQTTService
 {
 public:
-
-    using MessageCallback =
-        std::function<void(const char* topic,
-                           const uint8_t* payload,
-                           size_t length)>;
-
-    explicit MQTTService(WiFiService& wifiService);
-
-    //=========================================================================
-    // Lifecycle
-    //=========================================================================
+    using MessageCallback = void (*)(const char* topic, const uint8_t* payload, size_t length);
+    explicit MQTTService(WiFiService& wifi);
 
     bool begin();
-
     void loop();
-
-    //=========================================================================
-    // Connection
-    //=========================================================================
-
     bool connect();
-
     void disconnect();
-
     bool reconnect();
+    bool isConnected();
 
-    bool isConnected() const;
-
-    //=========================================================================
-    // Publish / Subscribe
-    //=========================================================================
-
-    bool publish(const char* topic,
-                 const char* payload,
-                 bool retained = false);
-
+    bool publish(const char* topic, const char* payload, bool retained = false);
     bool subscribe(const char* topic);
+    void setCallback(MessageCallback callback);
+    void setCommandRouter(CommandRouter& router);
 
-    bool unsubscribe(const char* topic);
-
-    //=========================================================================
-    // Callback
-    //=========================================================================
-
-    void setMessageCallback(MessageCallback callback);
-
-    //=========================================================================
-    // Status
-    //=========================================================================
-
-    const Models::NetworkStatus& getStatus() const;
+    uint32_t getReconnectCount() const;
+    uint32_t getRpcErrorCount() const;
+    int getLastError() const;
 
 private:
+    WiFiService& wifiService;
+    WiFiClient wifiClient;
+    PubSubClient mqttClient;
+    MessageCallback messageCallback = nullptr;
+    CommandRouter* commandRouter = nullptr;
+    uint32_t lastReconnect = 0;
+    uint32_t reconnectCount = 0;
+    uint32_t rpcErrorCount = 0;
+    int lastError = 0;
 
-    WiFiService& m_wifiService;
-
-    WiFiClient m_wifiClient;
-
-    PubSubClient m_client;
-
-    Models::NetworkStatus m_status;
-
-    MessageCallback m_callback;
-
-    uint32_t m_lastReconnect = 0;
-
-    //=========================================================================
-    // Internal
-    //=========================================================================
-
-    void updateStatus();
-
-    void handleReconnect();
-
-    static void onMessage(char* topic,
-                          uint8_t* payload,
-                          unsigned int length);
+    static MQTTService* instance;
+    bool connectInternal();
+    void handleMessage(char* topic, uint8_t* payload, unsigned int length);
+    static void mqttCallback(char* topic, uint8_t* payload, unsigned int length);
+    bool subscribeRpc();
 };
 
-#endif // MQTT_SERVICE_H
+#endif

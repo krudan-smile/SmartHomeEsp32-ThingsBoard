@@ -2,47 +2,58 @@
 #define NETWORK_STATUS_H
 
 #include <Arduino.h>
-#include "ModelTypes.h"
+
 
 namespace Models
 {
 
+
+enum class ConnectionStatus
+{
+    DISCONNECTED,
+    CONNECTING,
+    CONNECTED
+};
+
+
+
 struct NetworkStatus
 {
 
-    ConnectionStatus wifiStatus =
-        ConnectionStatus::DISCONNECTED;
+    // WiFi State
+
+    bool wifiConnected;
 
 
-    bool wifiConnected = false;
+    ConnectionStatus wifiStatus;
 
 
-    char ssid[33] = {0};
+
+    // Access Point
+
+    char ssid[32];
 
 
-    char ip[16] = {0};
+
+    // Network Info
+
+    char ip[20];
 
 
-    char gateway[16] = {0};
+    int rssi;
 
 
-    int32_t rssi = 0;
 
+    // Statistics
 
-    uint32_t reconnectCount = 0;
-
-
-    uint32_t timestamp = 0;
-
-
-    void clear()
-    {
-        memset(this,0,sizeof(NetworkStatus));
-    }
+    uint32_t reconnectCount;
 
 
 };
 
+
+
 }
+
 
 #endif

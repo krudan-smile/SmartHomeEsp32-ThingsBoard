@@ -2,105 +2,22 @@
 #define SYSTEM_HEALTH_H
 
 #include <Arduino.h>
-#include "ModelTypes.h"
-
-/**
- * ============================================================================
- * SmartHomeESP32
- * System Health Model
- * ============================================================================
- */
 
 namespace Models
 {
-
 struct SystemHealth
 {
-    //==========================================================================
-    // Runtime
-    //==========================================================================
-
-    uint32_t uptimeSeconds = 0;
-
-    uint32_t bootCount = 0;
-
-    //==========================================================================
-    // Memory
-    //==========================================================================
-
     uint32_t freeHeap = 0;
-
-    uint32_t minimumFreeHeap = 0;
-
-    uint32_t largestFreeBlock = 0;
-
-    uint8_t heapUsagePercent = 0;
-
-    //==========================================================================
-    // Flash
-    //==========================================================================
-
-    uint32_t flashSize = 0;
-
-    uint32_t sketchSize = 0;
-
-    uint32_t freeSketchSpace = 0;
-
-    //==========================================================================
-    // CPU
-    //==========================================================================
-
-    uint32_t cpuFrequencyMHz = 0;
-
-    //==========================================================================
-    // Connectivity
-    //==========================================================================
-
-    
-
-    //==========================================================================
-    // Watchdog
-    //==========================================================================
-
-    bool watchdogTriggered = false;
-
-    //==========================================================================
-    // Last Update
-    //==========================================================================
-
-    uint32_t timestamp = 0;
-
-    //==========================================================================
-    // Utility
-    //==========================================================================
-
-    void clear()
-    {
-        uptimeSeconds = 0;
-        bootCount = 0;
-
-        freeHeap = 0;
-        minimumFreeHeap = 0;
-        largestFreeBlock = 0;
-        heapUsagePercent = 0;
-
-        flashSize = 0;
-        sketchSize = 0;
-        freeSketchSpace = 0;
-
-        cpuFrequencyMHz = 0;        
-
-        watchdogTriggered = false;
-
-        timestamp = 0;
-    }
-
-    bool isHealthy() const
-    {
-        return freeHeap > 50000;
-    }
+    uint32_t minFreeHeap = 0;
+    bool mqtt = false;
+    bool wifi = false;
+    uint32_t mqttReconnects = 0;
+    uint32_t wifiReconnects = 0;
+    uint32_t telemetryFailures = 0;
+    uint32_t rpcErrors = 0;
+    uint32_t restartCount = 0;
+    uint32_t lastResetReason = 0;
 };
+}
 
-} // namespace Models
-
-#endif // SYSTEM_HEALTH_H
+#endif
